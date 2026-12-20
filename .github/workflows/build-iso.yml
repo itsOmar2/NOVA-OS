@@ -1,0 +1,23 @@
+name: Build ISO
+# Manual only: ISO builds are slow and use a lot of runner disk.
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
+      - run: sudo ./scripts/install-dependencies.sh
+      - run: sudo ./scripts/build.sh
+      - run: ./scripts/test.sh iso
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nova-os
+          path: |
+            dist/*.iso
+            dist/*.sha256
+            build/build.log

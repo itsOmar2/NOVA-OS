@@ -1,0 +1,12 @@
+#!/bin/sh
+# Open a Windows executable/installer with Wine. Shows an error dialog on failure.
+f="$1"
+[ -f "$f" ] || { echo "usage: nova-wine-open file.exe" >&2; exit 2; }
+if ! command -v wine >/dev/null; then
+  notify-send "NOVA" "Wine is not installed." 2>/dev/null; exit 1
+fi
+if ! wine start /unix "$f"; then
+  msg="Could not run $(basename "$f") with Wine. Not all Windows apps are compatible. Check https://appdb.winehq.org/"
+  notify-send "NOVA Windows Compatibility" "$msg" 2>/dev/null || echo "$msg" >&2
+  exit 1
+fi

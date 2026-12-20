@@ -1,0 +1,80 @@
+# ---- System / boot ----
+linux-image-amd64
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+sudo
+live-boot
+live-config
+live-config-systemd
+systemd-zram-generator
+calamares
+calamares-settings-debian
+# ---- Display server / login ----
+xserver-xorg
+xserver-xorg-input-libinput
+xserver-xorg-video-vmware
+lightdm
+lightdm-gtk-greeter
+# ---- Desktop (XFCE) ----
+xfce4-session
+xfwm4
+xfdesktop4
+xfce4-panel
+xfce4-settings
+xfce4-notifyd
+xfce4-power-manager
+xfce4-pulseaudio-plugin
+xfce4-terminal
+xfce4-taskmanager
+xfce4-screenshooter
+plank
+arc-theme
+papirus-icon-theme
+fonts-noto-core
+fonts-noto-color-emoji
+# ---- Files / archives ----
+thunar
+thunar-archive-plugin
+thunar-volman
+tumbler
+gvfs
+gvfs-backends
+gvfs-fuse
+file-roller
+unzip
+zip
+# ---- Apps ----
+firefox-esr
+mousepad
+galculator
+ristretto
+mpv
+# ---- Networking / Bluetooth / Audio ----
+network-manager
+network-manager-gnome
+network-manager-openvpn-gnome
+wpasupplicant
+bluez
+blueman
+pipewire-audio
+pavucontrol
+# ---- Windows compatibility ----
+wine
+wine64
+winetricks
+# ---- Software store ----
+flatpak
+gnome-software
+gnome-software-plugin-flatpak
+# ---- Virtual machine guest tools ----
+open-vm-tools-desktop
+spice-vdagent
+# ---- Security ----
+ufw
+unattended-upgrades
+# ---- Misc ----
+curl
+ca-certificates
+xdg-utils

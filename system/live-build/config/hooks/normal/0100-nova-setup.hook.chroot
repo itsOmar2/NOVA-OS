@@ -1,0 +1,32 @@
+#!/bin/sh
+# Runs inside the image chroot at build time.
+set -e
+
+# Services
+systemctl enable NetworkManager || true
+systemctl enable lightdm || true
+systemctl enable ufw || true
+
+# Firewall: deny incoming, allow outgoing, enabled at boot
+sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf || true
+sed -i 's/^DEFAULT_INPUT_POLICY=.*/DEFAULT_INPUT_POLICY="DROP"/' /etc/default/ufw || true
+
+# Flathub
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || \
+  echo "WARN: could not add Flathub at build time; users can add it later."
+
+# Branding
+cat > /etc/os-release <<'OSR'
+PRETTY_NAME="NOVA OS 0.1 (Debian 13 based)"
+NAME="NOVA OS"
+VERSION_ID="0.1"
+VERSION="0.1"
+ID=nova
+ID_LIKE=debian
+HOME_URL="https://github.com/YOUR-USER/NOVA-OS"
+OSR
+echo "nova" > /etc/hostname
+echo "NOVA OS - A New Experience. Without Limits." > /etc/issue
+
+chmod +x /usr/local/bin/nova-lowend /usr/local/bin/nova-wine-open
+update-desktop-database /usr/share/applications || true

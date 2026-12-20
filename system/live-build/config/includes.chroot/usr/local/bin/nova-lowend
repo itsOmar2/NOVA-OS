@@ -1,0 +1,12 @@
+#!/bin/sh
+# NOVA low-end mode: toggle compositing/animations. Usage: nova-lowend on|off|status
+case "$1" in
+  on)  xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s false
+       xfconf-query -c xfwm4 -p /general/show_dock_shadow -n -t bool -s false
+       pkill plank 2>/dev/null; plank >/dev/null 2>&1 &
+       echo "Low-end mode ON (compositor disabled)";;
+  off) xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s true
+       echo "Low-end mode OFF";;
+  status) echo "compositing: $(xfconf-query -c xfwm4 -p /general/use_compositing)";;
+  *) echo "usage: nova-lowend on|off|status"; exit 2;;
+esac

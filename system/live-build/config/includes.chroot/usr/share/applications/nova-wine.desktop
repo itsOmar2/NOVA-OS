@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=NOVA Windows Compatibility
+Comment=Run Windows programs (.exe/.msi) with Wine
+Exec=nova-wine-open %f
+Icon=wine
+Terminal=false
+Categories=Utility;
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/x-msi;application/vnd.microsoft.portable-executable;

@@ -1,0 +1,5 @@
+[Default Applications]
+application/x-ms-dos-executable=nova-wine.desktop
+application/x-msdownload=nova-wine.desktop
+application/x-msi=nova-wine.desktop
+application/vnd.microsoft.portable-executable=nova-wine.desktop
