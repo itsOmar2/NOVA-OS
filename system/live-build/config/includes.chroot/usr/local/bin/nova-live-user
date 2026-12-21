@@ -1,0 +1,11 @@
+#!/bin/sh
+# Make sure the live user exists, has password "live", and autologins.
+U=user
+id "$U" >/dev/null 2>&1 || useradd -m -s /bin/bash "$U"
+for g in sudo audio video plugdev netdev cdrom; do
+  getent group "$g" >/dev/null 2>&1 && usermod -aG "$g" "$U"
+done
+echo "$U:live" | chpasswd
+mkdir -p /etc/lightdm/lightdm.conf.d
+printf '[Seat:*]\nautologin-user=%s\nautologin-user-timeout=0\n' "$U" \
+  > /etc/lightdm/lightdm.conf.d/50-nova-autologin.conf
