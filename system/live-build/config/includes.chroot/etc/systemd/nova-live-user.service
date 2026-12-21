@@ -1,0 +1,12 @@
+[Unit]
+Description=NOVA live user setup
+After=live-config.service
+Before=display-manager.service
+ConditionKernelCommandLine=boot=live
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /usr/local/bin/nova-live-user
+
+[Install]
+WantedBy=multi-user.target
