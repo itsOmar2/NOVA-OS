@@ -6,6 +6,7 @@ set -e
 systemctl enable NetworkManager || true
 systemctl enable lightdm || true
 systemctl enable ufw || true
+systemctl enable nova-live-user.service || true
 
 # Firewall: deny incoming, allow outgoing, enabled at boot
 sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf || true
